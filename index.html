@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>しりとりツール</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>しりとりツール</h1>
+      <p class="sub">改行区切りで単語を入力すると、その単語リストでできるしりとりのチェインを検索します。同一行内で <code>/</code> を使うと候補語を複数指定できます。</p>
+
+      <section class="panel">
+        <h2>入力</h2>
+        <label class="label field-title" for="wordsInput">単語リスト</label>
+        <textarea id="wordsInput" rows="10" placeholder="ここに単語を入力"></textarea>
+
+        <div class="option-row">
+          <label class="field-title" for="chainLength">チェイン長</label>
+          <input id="chainLength" type="number" min="1" step="1" placeholder="全単語使用" />
+        </div>
+
+        <div id="inputError" class="input-error" aria-live="polite"></div>
+        <div class="actions">
+          <button id="searchBtn" type="button" class="search">検索</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>結果</h2>
+        <div id="summary" class="summary-badge">まだ検索していません</div>
+        <div id="results"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+  </html>
